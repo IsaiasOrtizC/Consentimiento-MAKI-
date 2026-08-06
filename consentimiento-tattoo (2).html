@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Consentimiento Informado — Estudio de Tatuajes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16140F;
+    --paper:#FAF7F0;
+    --bone:#EFE9DA;
+    --red:#A32418;
+    --red-dark:#7C1B12;
+    --line:#D9D2C0;
+    --graphite:#322E27;
+    --muted:#8B8272;
+    --ok:#3E6B4F;
+    --radius:10px;
+    --shadow: 0 2px 0 rgba(22,20,15,0.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bone);
+    color:var(--graphite);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    max-width:720px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--paper);
+    box-shadow:0 0 60px rgba(22,20,15,0.12);
+    position:relative;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--bone);
+    padding:36px 28px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(250,247,240,0.035) 0 1px, transparent 1px 14px);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'Oswald',sans-serif;
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 6px;
+  }
+  .hero h1{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:30px;
+    letter-spacing:.01em;
+    margin:0 0 4px;
+    text-transform:uppercase;
+  }
+  .hero p{
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+  }
+  .studio-name{
+    font-family:'Oswald',sans-serif;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--bone);
+    opacity:.7;
+  }
+
+  /* ---------- NEEDLE PROGRESS RAIL ---------- */
+  .rail-wrap{
+    background:var(--ink);
+    padding:0 28px 22px;
+  }
+  .rail{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .rail::before{
+    content:"";
+    position:absolute;
+    left:0; right:0; top:50%;
+    height:2px;
+    background:rgba(250,247,240,0.15);
+    transform:translateY(-50%);
+    z-index:0;
+  }
+  .rail-fill{
+    position:absolute;
+    left:0; top:50%;
+    height:2px;
+    background:var(--red);
+    transform:translateY(-50%);
+    z-index:1;
+    transition:width .35s ease;
+    width:0%;
+  }
+  .rail-dot{
+    position:relative;
+    z-index:2;
+    width:22px; height:22px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2px solid rgba(250,247,240,0.25);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald',sans-serif;
+    font-size:11px;
+    color:var(--muted);
+    transition:all .25s ease;
+  }
+  .rail-dot.done{ border-color:var(--red); background:var(--red); color:var(--bone); }
+  .rail-dot.active{ border-color:var(--bone); color:var(--bone); box-shadow:0 0 0 4px rgba(250,247,240,0.1); }
+
+  /* ---------- STEP BODY ---------- */
+  form{ padding:0; }
+  .step{ display:none; padding:30px 28px 20px; animation:fadeIn .3s ease; }
+  .step.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .step-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:4px; }
+  .step-num{
+    font-family:'Oswald',sans-serif;
+    font-size:34px;
+    color:var(--line);
+    line-height:1;
+  }
+  .step-title{
+    font-family:'Oswald',sans-serif;
+    font-size:20px;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    margin:0;
+  }
+  .step-sub{
+    color:var(--muted);
+    font-size:13px;
+    margin:2px 0 22px;
+    padding-left:46px;
+  }
+
+  .field{ margin-bottom:16px; }
+  .field label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .field label .req{ color:var(--red); }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .row3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  @media (max-width:520px){ .row2,.row3{ grid-template-columns:1fr; } }
+
+  input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:#fff;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    color:var(--graphite);
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{ resize:vertical; min-height:70px; }
+  input:focus, select:focus, textarea:focus{
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(163,36,24,0.12);
+  }
+  input:read-only{ background:var(--bone); color:var(--muted); }
+
+  .tutor-box{
+    margin-top:6px;
+    padding:16px 16px 4px;
+    border:1px dashed var(--red);
+    border-radius:var(--radius);
+    background:#FCEFED;
+    display:none;
+  }
+  .tutor-box.show{ display:block; }
+  .tutor-warn{
+    font-size:13px;
+    color:var(--red-dark);
+    font-weight:600;
+    margin:0 0 14px;
+  }
+
+  /* Yes/No pill toggle */
+  .yesno{ display:flex; gap:8px; }
+  .yesno label{
+    flex:1;
+    text-align:center;
+    padding:10px 0;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    color:var(--graphite);
+    text-transform:none;
+    letter-spacing:0;
+    background:#fff;
+    transition:all .15s;
+  }
+  .yesno input{ display:none; }
+  .yesno input:checked + span{ color:inherit; }
+  .yesno label.si:has(input:checked){ background:var(--red); border-color:var(--red); color:#fff; }
+  .yesno label.no:has(input:checked){ background:var(--ok); border-color:var(--ok); color:#fff; }
+
+  .health-item{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .health-item:last-child{ border-bottom:none; }
+  .health-q{ font-size:14px; font-weight:600; margin-bottom:10px; }
+  .health-detail{ margin-top:10px; display:none; }
+  .health-detail.show{ display:block; }
+
+  .consent-doc{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    background:var(--bone);
+    max-height:340px;
+    overflow-y:auto;
+    font-size:13.5px;
+    line-height:1.6;
+  }
+  .consent-doc h3{ font-family:'Oswald',sans-serif; font-size:16px; text-transform:uppercase; margin-top:0; }
+  .consent-doc h4{ font-family:'Oswald',sans-serif; font-size:13px; text-transform:uppercase; color:var(--red-dark); margin-bottom:4px; }
+  .consent-doc ul{ margin:6px 0; padding-left:18px; }
+
+  .checkline{
+    display:flex; align-items:flex-start; gap:10px;
+    margin-top:16px;
+    font-size:14px;
+    font-weight:600;
+  }
+  .checkline input{ margin-top:3px; width:18px; height:18px; accent-color:var(--red); flex-shrink:0; }
+
+  /* file upload */
+  .upload-box{
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    border:1.5px dashed var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    text-align:center;
+    cursor:pointer;
+    background:#fff;
+    transition:border-color .15s, background .15s;
+    overflow:hidden;
+  }
+  .upload-box:hover{ border-color:var(--red); background:#FFF7F5; }
+  .upload-box input{ display:none; }
+  .upload-icon{ font-size:26px; display:block; margin-bottom:6px; }
+  .upload-hint{ font-size:12px; color:var(--muted); margin-top:4px; }
+  .preview-img{ display:block; margin:12px auto 0; max-width:100%; max-height:180px; border-radius:8px; border:1px solid var(--line); }
+  .preview-img:not([src]), .preview-img[src=""]{ display:none; }
+
+  /* signature pad */
+  .sig-wrap{
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 27px, var(--line) 27px 28px),
+      #fff;
+    position:relative;
+  }
+  canvas.sigpad{ width:100%; height:180px; display:block; touch-action:none; cursor:crosshair; }
+  .sig-placeholder{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:13px; pointer-events:none;
+    font-style:italic;
+  }
+  .sig-actions{ display:flex; justify-content:flex-end; margin-top:8px; }
+  .btn-clear{
+    background:none; border:none; color:var(--red-dark);
+    font-size:12px; font-weight:600; text-decoration:underline;
+    cursor:pointer; text-transform:uppercase; letter-spacing:.04em;
+  }
+
+  .subsection-title{
+    font-family:'Oswald',sans-serif;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color:var(--red-dark);
+    margin:22px 0 10px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .subsection-title:first-of-type{ border-top:none; padding-top:0; margin-top:0; }
+
+  .summary-table{ width:100%; border-collapse:collapse; margin-bottom:10px; }
+  .summary-table td{ padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .summary-table td.k{ color:var(--muted); width:40%; }
+  .summary-table td.v{ font-weight:600; }
+
+  /* nav */
+  .form-nav{
+    display:flex; justify-content:space-between; gap:12px;
+    padding:18px 28px 30px;
+  }
+  button.nav-btn{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    font-size:14px;
+    padding:13px 22px;
+    border-radius:var(--radius);
+    border:none;
+    cursor:pointer;
+    transition:transform .12s, box-shadow .12s, background .15s;
+  }
+  button.nav-btn:active{ transform:scale(.98); }
+  .btn-back{ background:transparent; color:var(--graphite); border:1px solid var(--line) !important; }
+  .btn-back:hover{ background:var(--bone); }
+  .btn-next{ background:var(--red); color:#fff; margin-left:auto; box-shadow:var(--shadow); }
+  .btn-next:hover{ background:var(--red-dark); }
+  .btn-submit{ background:var(--ink); color:var(--bone); margin-left:auto; }
+  .btn-submit:hover{ background:#000; }
+  .btn-submit:disabled, .btn-next:disabled{ opacity:.45; cursor:not-allowed; }
+
+  .foot-note{
+    text-align:center;
+    font-size:11px;
+    color:var(--muted);
+    padding:0 28px 26px;
+  }
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--bone);
+    padding:14px 20px; border-radius:10px;
+    font-size:14px; opacity:0; pointer-events:none;
+    transition:all .25s ease;
+    z-index:50; max-width:90%; text-align:center;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast.error{ background:var(--red-dark); }
+
+  .success-screen{ display:none; padding:60px 28px; text-align:center; }
+  .success-screen.show{ display:block; }
+  .success-screen .mark{ font-size:44px; color:var(--ok); }
+  .success-screen h2{ font-family:'Oswald',sans-serif; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hero">
+    <div class="studio-name">Tu Estudio de Tatuajes</div>
+    <p class="hero-eyebrow">Documento legal</p>
+    <h1>Consentimiento Informado</h1>
+    <p>Completa cada paso con tus datos reales. Este documento queda registrado antes del procedimiento.</p>
+  </div>
+
+  <div class="rail-wrap">
+    <div class="rail" id="rail">
+      <div class="rail-fill" id="railFill"></div>
+      <div class="rail-dot active" data-dot="1">1</div>
+      <div class="rail-dot" data-dot="2">2</div>
+      <div class="rail-dot" data-dot="3">3</div>
+      <div class="rail-dot" data-dot="4">4</div>
+      <div class="rail-dot" data-dot="5">5</div>
+      <div class="rail-dot" data-dot="6">6</div>
+    </div>
+  </div>
+
+  <form id="consentForm">
+
+    <!-- ================= STEP 1 — DATOS PERSONALES ================= -->
+    <section class="step active" data-step="1">
+      <div class="step-head"><span class="step-num">01</span><h2 class="step-title">Datos personales</h2></div>
+      <p class="step-sub">Información del cliente</p>
+
+      <div class="row2">
+        <div class="field">
+          <label>Nombre <span class="req">*</span></label>
+          <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div class="field">
+          <label>Apellido <span class="req">*</span></label>
+          <input type="text" id="apellido" name="apellido" required>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Tipo de documento <span class="req">*</span></label>
+          <select id="tipo_documento" name="tipo_documento" required>
+            <option value="">Selecciona</option>
+            <option value="RUT Chileno">RUT Chileno</option>
+            <option value="Pasaporte">Pasaporte</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Número de documento <span class="req">*</span></label>
+          <input type="text" id="numero_documento" name="numero_documento" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Fecha de nacimiento <span class="req">*</span></label>
+        <div class="row3">
+          <select id="dia_nacimiento" required></select>
+          <select id="mes_nacimiento" required></select>
+          <select id="anio_nacimiento" required></select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Edad</label>
+          <input type="text" id="edad" name="edad" readonly placeholder="Se calcula sola">
+        </div>
+        <div class="field">
+          <label>Teléfono <span class="req">*</span></label>
+          <input type="tel" id="telefono" name="telefono" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Dirección <span class="req">*</span></label>
+        <input type="text" id="direccion" name="direccion" required>
+      </div>
+
+      <div class="field">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="tutor-box" id="tutorBox1">
+        <p class="tutor-warn">⚠ Como eres menor de 18 años, se requieren los datos de tu tutor legal</p>
+        <div class="field">
+          <label>Relación con el menor <span class="req">*</span></label>
+          <select id="tutor_relacion">
+            <option value="">Selecciona</option>
+            <option value="Padre">Padre</option>
+            <option value="Madre">Madre</option>
+            <option value="Tutor Legal">Tutor Legal</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Nombre del tutor <span class="req">*</span></label>
+            <input type="text" id="tutor_nombre">
+          </div>
+          <div class="field">
+            <label>Apellido del tutor <span class="req">*</span></label>
+            <input type="text" id="tutor_apellido">
+          </div>
+        </div>
+        <div class="field">
+          <label>RUT / Documento del tutor <span class="req">*</span></label>
+          <input type="text" id="tutor_documento">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2 — ARTISTA ================= -->
+    <section class="step" data-step="2">
+      <div class="step-head"><span class="step-num">02</span><h2 class="step-title">Selección de artista</h2></div>
+      <p class="step-sub">¿Quién te atenderá hoy?</p>
+      <div class="field">
+        <label>Artista <span class="req">*</span></label>
+        <select id="artista" name="artista" required>
+          <option value="">Selecciona un artista</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- ================= STEP 3 — SALUD ================= -->
+    <section class="step" data-step="3">
+      <div class="step-head"><span class="step-num">03</span><h2 class="step-title">Información de salud</h2></div>
+      <p class="step-sub">Responde con veracidad — tus respuestas son confidenciales</p>
+      <div id="healthList"></div>
+    </section>
+
+    <!-- ================= STEP 4 — CONSENTIMIENTO ================= -->
+    <section class="step" data-step="4">
+      <div class="step-head"><span class="step-num">04</span><h2 class="step-title">Consentimiento legal</h2></div>
+      <p class="step-sub">Lee atentamente antes de firmar</p>
+      <div class="consent-doc" id="consentDoc"></div>
+      <label class="checkline">
+        <input type="checkbox" id="consentimiento_leido" required>
+        He leído y comprendo completamente la información anterior
+      </label>
+    </section>
+
+    <!-- ================= STEP 5 — DOCUMENTO Y FIRMA ================= -->
+    <section class="step" data-step="5">
+      <div class="step-head"><span class="step-num">05</span><h2 class="step-title">Documento y firma</h2></div>
+      <p class="step-sub">Foto de cédula y firma digital</p>
+
+      <div class="subsection-title">Foto de cédula de identidad (parte frontal)</div>
+      <label class="upload-box">
+        <span class="upload-icon">📷</span>
+        Toca para subir tu documento
+        <div class="upload-hint">JPG, PNG — máximo 5MB</div>
+        <input type="file" id="cedula_cliente" accept="image/*">
+        <img class="preview-img" id="preview_cedula_cliente">
+      </label>
+
+      <div class="subsection-title">Firma digital</div>
+      <p class="upload-hint" style="margin:-4px 0 8px;">Usa tu dedo (móvil) o el mouse (computador) para firmar</p>
+      <div class="sig-wrap">
+        <canvas class="sigpad" id="sig_cliente"></canvas>
+        <div class="sig-placeholder" id="ph_sig_cliente">Firma aquí</div>
+      </div>
+      <div class="sig-actions"><button type="button" class="btn-clear" data-clear="sig_cliente">Limpiar firma</button></div>
+
+      <div id="tutorDocsBox" style="display:none;">
+        <div class="subsection-title">Cédula del menor (parte frontal)</div>
+        <label class="upload-box">
+          <span class="upload-icon">👤</span>
+          Subir cédula del menor
+          <div class="upload-hint">JPG, PNG — máximo 5MB</div>
+          <input type="file" id="cedula_menor" accept="image/*">
+          <img class="preview-img" id="preview_cedula_menor">
+        </label>
+
+        <div class="subsection-title">Cédula del tutor legal (parte frontal)</div>
+        <label class="upload-box">
+          <span class="upload-icon">📋</span>
+          Subir cédula del tutor
+          <div class="upload-hint">JPG, PNG — máximo 5MB</div>
+          <input type="file" id="cedula_tutor" accept="image/*">
+          <img class="preview-img" id="preview_cedula_tutor">
+        </label>
+
+        <div class="subsection-title">Firma del tutor legal</div>
+        <p class="upload-hint" style="margin:-4px 0 8px;">El tutor debe firmar aquí autorizando el procedimiento</p>
+        <div class="sig-wrap">
+          <canvas class="sigpad" id="sig_tutor"></canvas>
+          <div class="sig-placeholder" id="ph_sig_tutor">Firma aquí</div>
+        </div>
+        <div class="sig-actions"><button type="button" class="btn-clear" data-clear="sig_tutor">Limpiar firma</button></div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 6 — CONFIRMAR ================= -->
+    <section class="step" data-step="6">
+      <div class="step-head"><span class="step-num">06</span><h2 class="step-title">Confirmar y enviar</h2></div>
+      <p class="step-sub">Revisa tu información antes de enviar</p>
+      <table class="summary-table" id="summaryTable"></table>
+      <label class="checkline">
+        <input type="checkbox" id="confirmo_veracidad" required>
+        Confirmo que toda la información proporcionada es verídica y correcta
+      </label>
+    </section>
+
+  </form>
+
+  <div class="form-nav" id="formNav">
+    <button type="button" class="nav-btn btn-back" id="btnBack" style="display:none;">← Atrás</button>
+    <button type="button" class="nav-btn btn-next" id="btnNext">Siguiente →</button>
+    <button type="button" class="nav-btn btn-submit" id="btnSubmit" style="display:none;">Enviar consentimiento →</button>
+  </div>
+
+  <div class="success-screen" id="successScreen">
+    <div class="mark">✓</div>
+    <h2>Consentimiento enviado</h2>
+    <p>Gracias, tu documento fue registrado correctamente.</p>
+  </div>
+
+  <p class="foot-note">Este documento se almacena de forma segura y confidencial.</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* =========================================================================
+   CONFIGURACIÓN — edita esto según tu estudio y tu backend
+   ========================================================================= */
+const CONFIG = {
+  // Endpoint al que se enviará el formulario (FormData con campos + archivos).
+  // Reemplaza esto por la URL real de tu API / script PHP / función serverless.
+  // Déjalo vacío ("") si por ahora solo vas a usar el envío por correo (EmailJS).
+  ENDPOINT_URL: "",
+
+  // ---------------------------------------------------------------------
+  // EMAILJS — envío del resumen del consentimiento directo a tu correo,
+  // sin necesidad de backend propio. Crea una cuenta gratis en
+  // https://www.emailjs.com y reemplaza estos 3 valores:
+  //   PUBLIC_KEY  -> Account > General > Public Key
+  //   SERVICE_ID  -> Email Services > (tu servicio, ej. Gmail) > Service ID
+  //   TEMPLATE_ID -> Email Templates > (tu plantilla) > Template ID
+  // El template debe tener un campo "To email" = {{to_email}}
+  // y puede usar cualquiera de las variables que se arman en
+  // buildEmailParams() más abajo (to_email, nombre, apellido, email, etc.)
+  // ---------------------------------------------------------------------
+  EMAILJS: {
+    ENABLED: true,
+    PUBLIC_KEY: "aJmEGDypUo6GXfCjP",
+    SERVICE_ID: "service_6bvl8mq",
+    TEMPLATE_ID: "template_d6xr5ka",
+    DESTINATION_EMAIL: "makiicamii9@gmail.com"
+  },
+
+  NOMBRE_ESTUDIO: "Tu Estudio de Tatuajes",
+
+  // Lista de artistas — edítala con tu equipo real
+  ARTISTAS: [
+    "Maki"
+  ],
+
+  // Preguntas del cuestionario de salud.
+  // id: se usa como nombre de campo al enviar los datos.
+  // detail: si es true, al responder "Sí" aparece un campo de texto para especificar.
+  PREGUNTAS_SALUD: [
+    { id: "comiste_4h",            label: "¿Comiste en las últimas 4 horas?" },
+    { id: "alergias",              label: "¿Tienes alergias?", detail: true },
+    { id: "hemofilia",             label: "¿Tienes hemofilia?" },
+    { id: "sangrado_profuso",      label: "¿Presentas sangrado profuso en todas las heridas?" },
+    { id: "consume_aspirina",      label: "¿Consumes aspirina?" },
+    { id: "aspirina_5dias",        label: "¿Has consumido aspirina en los últimos 5 días?" },
+    { id: "hepatitis",             label: "¿Tienes hepatitis?" },
+    { id: "mala_cicatrizacion",    label: "¿Tienes mala cicatrización?" },
+    { id: "vih",                   label: "¿Tienes VIH?" },
+    { id: "problemas_salud",       label: "¿Tienes problemas de salud?", detail: true },
+    { id: "tratamiento_medico",    label: "¿Estás en tratamiento médico?", detail: true },
+    { id: "desmayos",              label: "¿Tienes tendencia a desmayos?" },
+    { id: "fumas",                 label: "¿Fumas?" },
+    { id: "bebe_alcohol",          label: "¿Bebes alcohol?" },
+    { id: "bebio_3h",              label: "¿Bebiste alcohol en las últimas 3 horas?" },
+    { id: "consume_drogas",        label: "¿Consumes drogas?", detail: true },
+    { id: "problemas_dermatologicos", label: "¿Tienes problemas dermatológicos?", detail: true },
+    { id: "produce_queloides",     label: "¿Produces queloides?" },
+    { id: "primer_tatuaje",        label: "¿Es tu primer tatuaje?" },
+    { id: "anestesia_topica",      label: "¿Vienes con anestesia tópica?" }
+  ]
+};
+
+/* =========================================================================
+   ESTADO
+   ========================================================================= */
+let currentStep = 1;
+const TOTAL_STEPS = 6;
+let esMenor = false;
+
+/* =========================================================================
+   INIT
+   ========================================================================= */
+document.getElementById('nombre') // noop touch to ensure DOM ready pattern below runs after parse
+document.addEventListener('DOMContentLoaded', init);
+
+function init(){
+  document.querySelector('.studio-name').textContent = CONFIG.NOMBRE_ESTUDIO;
+  if(CONFIG.EMAILJS.ENABLED && window.emailjs){
+    emailjs.init({ publicKey: CONFIG.EMAILJS.PUBLIC_KEY });
+  }
+  buildDateSelects();
+  buildArtistas();
+  buildHealthQuestions();
+  bindDateChange();
+  bindNav();
+  bindUploads();
+  bindSignatures();
+  showStep(1);
+}
+
+/* =========================================================================
+   FECHA DE NACIMIENTO / EDAD / LÓGICA DE MENOR
+   ========================================================================= */
+function buildDateSelects(){
+  const dia = document.getElementById('dia_nacimiento');
+  const mes = document.getElementById('mes_nacimiento');
+  const anio = document.getElementById('anio_nacimiento');
+
+  dia.innerHTML = '<option value="">Día</option>' +
+    Array.from({length:31}, (_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+
+  const meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  mes.innerHTML = '<option value="">Mes</option>' +
+    meses.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+
+  const currentYear = new Date().getFullYear();
+  let years = '<option value="">Año</option>';
+  for(let y=currentYear; y>=currentYear-100; y--){ years += `<option value="${y}">${y}</option>`; }
+  anio.innerHTML = years;
+}
+
+function bindDateChange(){
+  ['dia_nacimiento','mes_nacimiento','anio_nacimiento'].forEach(id=>{
+    document.getElementById(id).addEventListener('change', recalcEdad);
+  });
+}
+
+function recalcEdad(){
+  const d = +document.getElementById('dia_nacimiento').value;
+  const m = +document.getElementById('mes_nacimiento').value;
+  const y = +document.getElementById('anio_nacimiento').value;
+  if(!d || !m || !y){ document.getElementById('edad').value = ''; return; }
+
+  const hoy = new Date();
+  const nacimiento = new Date(y, m-1, d);
+  let edad = hoy.getFullYear() - nacimiento.getFullYear();
+  const noHaCumplido = (hoy.getMonth() < nacimiento.getMonth()) ||
+    (hoy.getMonth() === nacimiento.getMonth() && hoy.getDate() < nacimiento.getDate());
+  if(noHaCumplido) edad--;
+
+  document.getElementById('edad').value = edad;
+  esMenor = edad < 18;
+
+  document.getElementById('tutorBox1').classList.toggle('show', esMenor);
+  document.getElementById('tutorDocsBox').style.display = esMenor ? 'block' : 'none';
+
+  // Los campos del tutor solo son obligatorios si es menor
+  ['tutor_relacion','tutor_nombre','tutor_apellido','tutor_documento'].forEach(id=>{
+    document.getElementById(id).required = esMenor;
+  });
+}
+
+/* =========================================================================
+   ARTISTAS
+   ========================================================================= */
+function buildArtistas(){
+  const sel = document.getElementById('artista');
+  CONFIG.ARTISTAS.forEach(a=>{
+    const opt = document.createElement('option');
+    opt.value = a; opt.textContent = a;
+    sel.appendChild(opt);
+  });
+  // Si solo hay un artista configurado, se preselecciona automáticamente
+  if(CONFIG.ARTISTAS.length === 1){
+    sel.value = CONFIG.ARTISTAS[0];
+  }
+}
+
+/* =========================================================================
+   PREGUNTAS DE SALUD (generadas dinámicamente)
+   ========================================================================= */
+function buildHealthQuestions(){
+  const wrap = document.getElementById('healthList');
+  wrap.innerHTML = CONFIG.PREGUNTAS_SALUD.map(q => `
+    <div class="health-item">
+      <div class="health-q">${q.label} <span class="req">*</span></div>
+      <div class="yesno">
+        <label class="si"><input type="radio" name="salud_${q.id}" value="si" ${q.detail ? `onchange="toggleDetail('${q.id}', true)"` : ''}><span>Sí</span></label>
+        <label class="no"><input type="radio" name="salud_${q.id}" value="no" ${q.detail ? `onchange="toggleDetail('${q.id}', false)"` : ''}><span>No</span></label>
+      </div>
+      ${q.detail ? `
+      <div class="health-detail" id="detail_${q.id}">
+        <label style="font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:600;">Especifica</label>
+        <textarea id="detalle_${q.id}" placeholder="Cuéntanos más..."></textarea>
+      </div>` : ''}
+    </div>
+  `).join('');
+}
+
+function toggleDetail(id, show){
+  const el = document.getElementById(`detail_${id}`);
+  if(el) el.classList.toggle('show', show);
+}
+
+/* =========================================================================
+   NAVEGACIÓN ENTRE PASOS
+   ========================================================================= */
+function bindNav(){
+  document.getElementById('btnNext').addEventListener('click', ()=>{
+    if(!validateStep(currentStep)) return;
+    if(currentStep === TOTAL_STEPS - 1){ /* about to reach summary */ }
+    currentStep++;
+    if(currentStep === 6) buildSummary();
+    if(currentStep === 4) buildConsentText();
+    showStep(currentStep);
+  });
+
+  document.getElementById('btnBack').addEventListener('click', ()=>{
+    currentStep--;
+    showStep(currentStep);
+  });
+
+  document.getElementById('btnSubmit').addEventListener('click', onSubmit);
+}
+
+function showStep(n){
+  document.querySelectorAll('.step').forEach(s=>{
+    s.classList.toggle('active', +s.dataset.step === n);
+  });
+  document.querySelectorAll('.rail-dot').forEach(d=>{
+    const dn = +d.dataset.dot;
+    d.classList.toggle('done', dn < n);
+    d.classList.toggle('active', dn === n);
+  });
+  document.getElementById('railFill').style.width = `${((n-1)/(TOTAL_STEPS-1))*100}%`;
+
+  document.getElementById('btnBack').style.display = n === 1 ? 'none' : 'inline-block';
+  document.getElementById('btnNext').style.display = n === TOTAL_STEPS ? 'none' : 'inline-block';
+  document.getElementById('btnSubmit').style.display = n === TOTAL_STEPS ? 'inline-block' : 'none';
+
+  if(n === 5){
+    // El canvas de firma recién tiene tamaño real una vez que este paso
+    // deja de estar en display:none, por eso se dimensiona aquí.
+    requestAnimationFrame(ensureSignaturePadsSized);
+  }
+
+  document.querySelector('.app').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* =========================================================================
+   VALIDACIÓN POR PASO
+   ========================================================================= */
+function validateStep(n){
+  const section = document.querySelector(`.step[data-step="${n}"]`);
+  const requiredEls = section.querySelectorAll('[required]');
+  for(const el of requiredEls){
+    if(el.offsetParent === null) continue; // saltar campos ocultos
+    if(el.type === 'checkbox' && !el.checked){ showToast('Debes marcar la casilla para continuar', true); el.focus(); return false; }
+    if(el.value === undefined || el.value === ''){ showToast('Completa los campos obligatorios antes de continuar', true); el.focus(); return false; }
+  }
+
+  if(n === 1 && !document.getElementById('edad').value){
+    showToast('Selecciona tu fecha de nacimiento completa', true); return false;
+  }
+
+  if(n === 3){
+    // todas las preguntas de salud deben estar respondidas
+    for(const q of CONFIG.PREGUNTAS_SALUD){
+      const checked = document.querySelector(`input[name="salud_${q.id}"]:checked`);
+      if(!checked){ showToast('Responde todas las preguntas de salud', true); return false; }
+    }
+  }
+
+  if(n === 5){
+    if(!document.getElementById('cedula_cliente').files.length){
+      showToast('Sube la foto de tu cédula', true); return false;
+    }
+    if(isSigPadEmpty('sig_cliente')){
+      showToast('Falta tu firma', true); return false;
+    }
+    if(esMenor){
+      if(!document.getElementById('cedula_menor').files.length || !document.getElementById('cedula_tutor').files.length){
+        showToast('Sube las cédulas del menor y del tutor', true); return false;
+      }
+      if(isSigPadEmpty('sig_tutor')){
+        showToast('Falta la firma del tutor legal', true); return false;
+      }
+    }
+  }
+
+  return true;
+}
+
+/* =========================================================================
+   TEXTO DE CONSENTIMIENTO (generado con los datos ya ingresados)
+   ========================================================================= */
+function buildConsentText(){
+  const v = getFormValues();
+  const fechaActual = new Date().toLocaleDateString('es-CL', { day:'numeric', month:'long', year:'numeric' });
+  const fechaHora = new Date().toLocaleString('es-CL');
+  const nacimientoTxt = `${v.dia_nacimiento}/${v.mes_nacimiento}/${v.anio_nacimiento}`;
+
+  let html = `
+    <h3>Consentimiento informado para procedimiento de tatuaje / piercing</h3>
+    <p>Yo, <strong>${v.nombre} ${v.apellido}</strong>, identificado(a) con documento <strong>${v.numero_documento}</strong>,
+    nacido(a) el <strong>${nacimientoTxt}</strong>, de <strong>${v.edad}</strong> años de edad,
+    domiciliado(a) en <strong>${v.direccion}</strong>, declaro libre y voluntariamente lo siguiente:</p>
+
+    <h4>1. Información del procedimiento</h4>
+    <p>He sido informado(a) de manera clara y comprensible sobre el procedimiento de tatuaje/piercing que me
+    será realizado por el artista <strong>${v.artista || '—'}</strong> en el día de hoy, <strong>${fechaActual}</strong>.</p>
+
+    <h4>2. Riesgos y complicaciones</h4>
+    <p>Entiendo que todo procedimiento conlleva riesgos inherentes que incluyen, pero no se limitan a:</p>
+    <ul>
+      <li>Reacciones alérgicas a las tintas o materiales utilizados</li>
+      <li>Infecciones bacterianas si no se siguen los cuidados posteriores</li>
+      <li>Cicatrización anormal o formación de queloides</li>
+      <li>Sangrado durante o después del procedimiento</li>
+      <li>Cambios en la apariencia del tatuaje con el tiempo</li>
+    </ul>
+
+    <h4>3. Cuidados posteriores</h4>
+    <p>Me comprometo a seguir todas las instrucciones de cuidado posterior proporcionadas por el estudio.</p>
+
+    <h4>4. Declaración de salud</h4>
+    <p>Certifico que he respondido con veracidad todas las preguntas sobre mi estado de salud.</p>
+
+    <h4>5. Consentimiento</h4>
+    <p>Habiendo leído y comprendido toda la información anterior, otorgo mi consentimiento libre e informado
+    para la realización del procedimiento.</p>
+    <p><em>Documento generado el ${fechaHora}</em></p>
+  `;
+
+  if(esMenor){
+    html += `
+      <hr style="border:none;border-top:1px solid var(--line);margin:20px 0;">
+      <h3>Autorización del tutor legal (menor de edad)</h3>
+      <p><strong>Datos del menor:</strong><br>
+      Nombre: <strong>${v.nombre} ${v.apellido}</strong> — Documento: <strong>${v.numero_documento}</strong> — Edad: <strong>${v.edad}</strong> años</p>
+      <p><strong>Datos del tutor legal:</strong><br>
+      Nombre: <strong>${v.tutor_nombre} ${v.tutor_apellido}</strong> — Documento: <strong>${v.tutor_documento}</strong> —
+      Relación: <strong>${v.tutor_relacion}</strong></p>
+
+      <h4>Autorización</h4>
+      <p>Yo, <strong>${v.tutor_nombre} ${v.tutor_apellido}</strong>, en mi calidad de <strong>${v.tutor_relacion || 'tutor legal'}</strong>
+      del menor <strong>${v.nombre} ${v.apellido}</strong>, autorizo expresamente la realización del procedimiento,
+      asumo la responsabilidad legal correspondiente y me comprometo a supervisar los cuidados posteriores.</p>
+      <p><em>Documento generado el ${fechaHora}</em></p>
+    `;
+  }
+
+  document.getElementById('consentDoc').innerHTML = html;
+}
+
+/* =========================================================================
+   SUBIDA DE ARCHIVOS (cédulas)
+   ========================================================================= */
+function bindUploads(){
+  ['cedula_cliente','cedula_menor','cedula_tutor'].forEach(id=>{
+    const input = document.getElementById(id);
+    if(!input) return;
+    input.addEventListener('change', (e)=>{
+      const file = e.target.files[0];
+      const preview = document.getElementById(`preview_${id}`);
+      if(!file){ preview.style.display='none'; return; }
+      if(file.size > 5*1024*1024){ showToast('El archivo no puede superar 5MB', true); input.value=''; return; }
+      const reader = new FileReader();
+      reader.onload = ev => { preview.src = ev.target.result; preview.style.display='block'; };
+      reader.readAsDataURL(file);
+    });
+  });
+}
+
+/* =========================================================================
+   FIRMA DIGITAL (canvas)
+   ========================================================================= */
+const sigState = {}; // { id: {ctx, drawing, empty} }
+
+function bindSignatures(){
+  ['sig_cliente','sig_tutor'].forEach(id=>{
+    const canvas = document.getElementById(id);
+    if(!canvas) return;
+    sigState[id] = { empty: true, drawing: false, sized: false };
+    bindCanvasEvents(canvas, id);
+  });
+
+  document.querySelectorAll('.btn-clear').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.dataset.clear;
+      clearSignature(id);
+    });
+  });
+
+  window.addEventListener('resize', ()=>{
+    ['sig_cliente','sig_tutor'].forEach(id=>{
+      const canvas = document.getElementById(id);
+      // Solo redimensiona si ya estaba dimensionado antes (paso visible),
+      // para no perder lo dibujado ni intentar medir un canvas oculto.
+      if(canvas && sigState[id] && sigState[id].sized) resizeCanvas(canvas, id, true);
+    });
+  });
+}
+
+// Se llama cada vez que se muestra el paso 5, porque recién ahí el
+// canvas tiene tamaño real (antes está dentro de un .step oculto,
+// donde getBoundingClientRect() devuelve 0x0 y no se puede dibujar).
+function ensureSignaturePadsSized(){
+  ['sig_cliente','sig_tutor'].forEach(id=>{
+    const canvas = document.getElementById(id);
+    if(!canvas || !sigState[id] || sigState[id].sized) return;
+    const rect = canvas.getBoundingClientRect();
+    if(rect.width === 0) return; // todavía oculto, se reintenta la próxima vez
+    resizeCanvas(canvas, id);
+    sigState[id].sized = true;
+  });
+}
+
+function resizeCanvas(canvas, id, preserve){
+  // Si ya había un dibujo y solo estamos re-dimensionando (ej: resize de
+  // ventana), lo guardamos como imagen y lo volvemos a pintar después.
+  let previous = null;
+  if(preserve && !sigState[id].empty){
+    previous = canvas.toDataURL('image/png');
+  }
+
+  const ratio = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#16140F';
+  sigState[id] = sigState[id] || {};
+  sigState[id].ctx = ctx;
+
+  if(previous){
+    const img = new Image();
+    img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+    img.src = previous;
+  }
+}
+
+function bindCanvasEvents(canvas, id){
+  const getPos = (e)=>{
+    const rect = canvas.getBoundingClientRect();
+    const point = e.touches ? e.touches[0] : e;
+    return { x: point.clientX - rect.left, y: point.clientY - rect.top };
+  };
+
+  const start = (e)=>{
+    e.preventDefault();
+    sigState[id].drawing = true;
+    const {x,y} = getPos(e);
+    sigState[id].ctx.beginPath();
+    sigState[id].ctx.moveTo(x,y);
+    document.getElementById(`ph_${id}`)?.style && (document.getElementById(`ph_${id}`).style.display='none');
+  };
+  const move = (e)=>{
+    if(!sigState[id].drawing) return;
+    e.preventDefault();
+    const {x,y} = getPos(e);
+    sigState[id].ctx.lineTo(x,y);
+    sigState[id].ctx.stroke();
+    sigState[id].empty = false;
+  };
+  const end = ()=>{ sigState[id].drawing = false; };
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', end);
+}
+
+function clearSignature(id){
+  const canvas = document.getElementById(id);
+  const ctx = sigState[id].ctx;
+  ctx.clearRect(0,0,canvas.width, canvas.height);
+  sigState[id].empty = true;
+  const ph = document.getElementById(`ph_${id}`);
+  if(ph) ph.style.display = 'flex';
+}
+
+function isSigPadEmpty(id){
+  return !sigState[id] || sigState[id].empty;
+}
+
+function getSignatureBlob(id){
+  return new Promise(resolve=>{
+    const canvas = document.getElementById(id);
+    canvas.toBlob(blob=> resolve(blob), 'image/png');
+  });
+}
+
+/* =========================================================================
+   RESUMEN FINAL
+   ========================================================================= */
+function buildSummary(){
+  const v = getFormValues();
+  const rows = [
+    ['Nombre', `${v.nombre} ${v.apellido}`],
+    ['Documento', `${v.tipo_documento} ${v.numero_documento}`],
+    ['Edad', v.edad],
+    ['Email', v.email],
+    ['Teléfono', v.telefono],
+    ['Artista', v.artista],
+  ];
+  if(esMenor){
+    rows.push(['Tutor legal', `${v.tutor_nombre} ${v.tutor_apellido} (${v.tutor_relacion})`]);
+  }
+  document.getElementById('summaryTable').innerHTML = rows.map(([k,val])=>
+    `<tr><td class="k">${k}</td><td class="v">${val || '—'}</td></tr>`
+  ).join('');
+}
+
+/* =========================================================================
+   RECOLECCIÓN DE VALORES
+   ========================================================================= */
+function getFormValues(){
+  const ids = ['nombre','apellido','tipo_documento','numero_documento','dia_nacimiento','mes_nacimiento',
+    'anio_nacimiento','edad','direccion','telefono','email','tutor_relacion','tutor_nombre','tutor_apellido',
+    'tutor_documento','artista'];
+  const v = {};
+  ids.forEach(id=>{ v[id] = document.getElementById(id)?.value || ''; });
+  return v;
+}
+
+function getHealthAnswers(){
+  const answers = {};
+  CONFIG.PREGUNTAS_SALUD.forEach(q=>{
+    const checked = document.querySelector(`input[name="salud_${q.id}"]:checked`);
+    answers[`salud_${q.id}`] = checked ? checked.value : '';
+    if(q.detail){
+      answers[`salud_${q.id}_detalle`] = document.getElementById(`detalle_${q.id}`)?.value || '';
+    }
+  });
+  return answers;
+}
+
+/* =========================================================================
+   ENVÍO A LA BASE DE DATOS
+   -------------------------------------------------------------------------
+   Aquí es donde se conecta con tu backend. Se arma un FormData con todos
+   los campos de texto + los archivos (cédulas y firmas como imágenes PNG)
+   y se envía por POST a CONFIG.ENDPOINT_URL.
+
+   En tu servidor (PHP, Node, etc.) recibirás:
+     - Todos los campos de texto (nombre, apellido, email, artista, salud_*, etc.)
+     - cedula_cliente, cedula_menor, cedula_tutor -> archivos de imagen
+     - firma_cliente, firma_tutor -> archivos PNG generados desde el canvas
+   Ahí los guardas en tu base de datos / storage (ej: MySQL + carpeta uploads,
+   o Supabase/Firebase Storage, etc.)
+   ========================================================================= */
+// Convierte un canvas de firma a base64 (PNG) chico, para poder incluirlo
+// dentro del cuerpo del correo (como <img src="{{firma_cliente_base64}}">
+// en la plantilla de EmailJS). Los archivos de cédula NO se mandan por
+// correo porque suelen pesar demasiado para un template de EmailJS
+// (ver nota más abajo, en el comentario de ENDPOINT_URL).
+function getSignatureBase64(id){
+  const canvas = document.getElementById(id);
+  if(isSigPadEmpty(id)) return '';
+  return canvas.toDataURL('image/png');
+}
+
+// Comprime una foto (cédula) para que quepa dentro de un correo:
+// reduce su ancho máximo y baja la calidad JPEG, igual que hace
+// WhatsApp con las fotos que envías. Así la imagen sigue siendo
+// legible pero pesa muchísimo menos que la foto original de la cámara.
+function compressImageToBase64(file, maxWidth = 1000, quality = 0.6){
+  return new Promise((resolve, reject) => {
+    if(!file){ resolve(''); return; }
+    const img = new Image();
+    const reader = new FileReader();
+    reader.onload = (e) => { img.src = e.target.result; };
+    reader.onerror = reject;
+    img.onload = () => {
+      const scale = Math.min(1, maxWidth / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function buildEmailParams(values, health){
+  const resumenSalud = CONFIG.PREGUNTAS_SALUD.map(q=>{
+    const resp = health[`salud_${q.id}`] === 'si' ? 'Sí' : 'No';
+    const detalle = q.detail && health[`salud_${q.id}_detalle`] ? ` — ${health[`salud_${q.id}_detalle`]}` : '';
+    return `${q.label} ${resp}${detalle}`;
+  }).join('\n');
+
+  // Fotos de cédula comprimidas (para que quepan en el correo)
+  const cedulaClienteFile = document.getElementById('cedula_cliente').files[0];
+  const cedulaClienteBase64 = await compressImageToBase64(cedulaClienteFile);
+
+  let cedulaMenorBase64 = '', cedulaTutorBase64 = '';
+  if(esMenor){
+    const cedulaMenorFile = document.getElementById('cedula_menor').files[0];
+    const cedulaTutorFile = document.getElementById('cedula_tutor').files[0];
+    cedulaMenorBase64 = await compressImageToBase64(cedulaMenorFile);
+    cedulaTutorBase64 = await compressImageToBase64(cedulaTutorFile);
+  }
+
+  return {
+    to_email: CONFIG.EMAILJS.DESTINATION_EMAIL,
+    fecha_envio: new Date().toLocaleString('es-CL'),
+    nombre_completo: `${values.nombre} ${values.apellido}`,
+    documento: `${values.tipo_documento} ${values.numero_documento}`,
+    edad: values.edad,
+    direccion: values.direccion,
+    telefono: values.telefono,
+    email_cliente: values.email,
+    artista: values.artista,
+    es_menor: esMenor ? 'Sí' : 'No',
+    tutor: esMenor ? `${values.tutor_nombre} ${values.tutor_apellido} (${values.tutor_relacion}) — Doc: ${values.tutor_documento}` : '—',
+    resumen_salud: resumenSalud,
+    firma_cliente_base64: getSignatureBase64('sig_cliente'),
+    firma_tutor_base64: esMenor ? getSignatureBase64('sig_tutor') : '',
+    cedula_cliente_base64: cedulaClienteBase64,
+    cedula_menor_base64: cedulaMenorBase64,
+    cedula_tutor_base64: cedulaTutorBase64
+  };
+}
+
+async function onSubmit(){
+  if(!validateStep(6)) return;
+
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  try{
+    const values = getFormValues();
+    const health = getHealthAnswers();
+
+    // -----------------------------------------------------------------
+    // 1) ENVÍO POR CORREO (EmailJS) — no necesita backend propio.
+    // -----------------------------------------------------------------
+    if(CONFIG.EMAILJS.ENABLED){
+      if(!window.emailjs) throw new Error('EmailJS no se cargó (revisa tu conexión a internet)');
+      const params = await buildEmailParams(values, health);
+      await emailjs.send(CONFIG.EMAILJS.SERVICE_ID, CONFIG.EMAILJS.TEMPLATE_ID, params);
+    }
+
+    // -----------------------------------------------------------------
+    // 2) ENVÍO A TU BASE DE DATOS / BACKEND (opcional, además del correo)
+    //    Aquí es donde guardas también las fotos de cédula y las firmas
+    //    como archivos, ya que por correo no viajan bien archivos grandes.
+    // -----------------------------------------------------------------
+    if(CONFIG.ENDPOINT_URL){
+      const formData = new FormData();
+      Object.entries({ ...values, ...health }).forEach(([k,val]) => formData.append(k, val));
+      formData.append('es_menor', esMenor ? '1' : '0');
+      formData.append('fecha_envio', new Date().toISOString());
+
+      const cedulaCliente = document.getElementById('cedula_cliente').files[0];
+      if(cedulaCliente) formData.append('cedula_cliente', cedulaCliente);
+
+      if(esMenor){
+        const cedulaMenor = document.getElementById('cedula_menor').files[0];
+        const cedulaTutor = document.getElementById('cedula_tutor').files[0];
+        if(cedulaMenor) formData.append('cedula_menor', cedulaMenor);
+        if(cedulaTutor) formData.append('cedula_tutor', cedulaTutor);
+      }
+
+      const firmaCliente = await getSignatureBlob('sig_cliente');
+      if(firmaCliente) formData.append('firma_cliente', firmaCliente, 'firma_cliente.png');
+      if(esMenor){
+        const firmaTutor = await getSignatureBlob('sig_tutor');
+        if(firmaTutor) formData.append('firma_tutor', firmaTutor, 'firma_tutor.png');
+      }
+
+      const res = await fetch(CONFIG.ENDPOINT_URL, { method: 'POST', body: formData });
+      if(!res.ok) throw new Error('Error del servidor: ' + res.status);
+    }
+
+    if(!CONFIG.EMAILJS.ENABLED && !CONFIG.ENDPOINT_URL){
+      // Modo demo: ni EmailJS ni backend configurados todavía.
+      console.log('Modo demo — configura EMAILJS o ENDPOINT_URL en CONFIG para enviar de verdad.');
+      await new Promise(r => setTimeout(r, 600));
+    }
+
+    document.getElementById('consentForm').style.display = 'none';
+    document.getElementById('formNav').style.display = 'none';
+    document.getElementById('successScreen').classList.add('show');
+
+  }catch(err){
+    console.error(err);
+    const detalle = (err && (err.text || err.message)) ? `: ${err.text || err.message}` : '';
+    showToast(`Ocurrió un error al enviar${detalle}`, true);
+    btn.disabled = false;
+    btn.textContent = 'Enviar consentimiento →';
+  }
+}
+
+/* =========================================================================
+   TOAST
+   ========================================================================= */
+let toastTimer;
+function showToast(msg, isError){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('error', !!isError);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 3200);
+}
+</script>
+</body>
+</html>
