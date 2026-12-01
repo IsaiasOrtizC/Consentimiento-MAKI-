@@ -104,16 +104,15 @@ button.b:disabled{opacity:.6;cursor:wait}
 .done{text-align:center;padding:60px 10px}
 .done h2{font-size:2.2rem}
 
-/* La ficha comparte el papel rosado, la tinta ciruela y el ornamento del estudio. */
-:root { --ink:var(--studio-paper); --panel:#fff7f2; --panel2:#eedbe1; --line:#ae909d; --bone:var(--studio-plum); --mute:#644f59; --rose:#873656; --err:#9c2844 }
+:root { color-scheme:dark; --ink:#090909; --panel:#171617; --panel2:#2c2027; --line:#796b74; --bone:#fff3ea; --mute:#d0c6cb; --rose:var(--studio-pink); --err:#ff93a7 }
 html { scroll-padding-bottom:6.5rem }
-body { background:var(--studio-paper); font-family:var(--body) }
-.studio-nav { background:var(--studio-ink); color:#ffdeeb; border-bottom:1px solid #4b3942 }
+body { background:var(--ink); font-family:var(--body) }
+.studio-nav { background:var(--ink); color:#ffdeeb; border-bottom:1px solid #383236 }
 .studio-nav > div { max-width:1160px; min-height:4.1rem; margin:auto; padding:.65rem clamp(1.1rem,4vw,2.5rem); display:flex; align-items:center; justify-content:space-between; gap:1rem }
 .studio-name { font-weight:750; font-size:clamp(1.12rem,3vw,1.95rem); letter-spacing:-.04em; text-decoration:none; color:inherit }
 .return { color:#eddee2; border:1px solid #997387; border-radius:2rem; padding:.55rem .9rem; text-decoration:none; font-size:.875rem; text-align:center }
 .studio-nav a:focus-visible,.studio-nav a:hover { color:white; outline-color:var(--studio-pink) }
-.studio-hero { background:var(--studio-hero); color:#fff3ea; padding:0; text-align:left }
+.studio-hero { background:radial-gradient(ellipse at 0% 0%,#281c24,transparent 58%),#0b0a0b; color:var(--bone); padding:0; text-align:left }
 .studio-hero > div { max-width:76rem; margin:auto; position:relative; isolation:isolate; padding:clamp(1.45rem,3vw,2.6rem) clamp(1.1rem,4vw,2.5rem); overflow:hidden }
 .studio-hero > div::after { content:""; position:absolute; z-index:-1; right:3%; top:50%; width:clamp(6rem,21vw,16rem); aspect-ratio:582/211; transform:translateY(-50%); background:var(--studio-pink); opacity:.23; mask:var(--tribal) center/contain no-repeat; pointer-events:none }
 .studio-location { margin:0 0 .45rem; color:var(--studio-pink); font-weight:600; font-size:.88rem }
@@ -121,22 +120,20 @@ body { background:var(--studio-paper); font-family:var(--body) }
 .wrap { max-width:45rem; padding:clamp(1.5rem,4vw,2.75rem) clamp(1.1rem,3.5vw,2.5rem) 1rem }
 .pl { margin-bottom:1.6rem; font-weight:600 }
 .prog { gap:.4rem; margin-bottom:.6rem }
-.prog i { background:#d8c3cb }
+.prog i { background:#4c4349 }
 .card { position:relative; padding:1.15rem 1rem 1.15rem 3.25rem; border-radius:.65rem }
 .card::before { content:""; position:absolute; left:1.1rem; top:1.3rem; width:1rem; height:1rem; border-radius:50%; border:1.5px solid #927783 }
 .cards input:checked + .card::before { background:var(--rose); box-shadow:inset 0 0 0 3px var(--panel2); border-color:var(--rose) }
 .cards input:checked + .card { box-shadow:none }
 .drop:focus-within,.cards input:focus-visible+.card,.chips input:focus-visible+span { outline:3px solid var(--rose); outline-offset:2px }
-input[type=date] { color-scheme:light }
-input::placeholder,textarea::placeholder { color:#705e67 }
-.chips input:checked+span { color:#fff7f2 }
-.warn { color:#7a4112 }
+input::placeholder,textarea::placeholder { color:#b4a8b0 }
+.drop.bad { border-color:var(--err) }
 canvas { border:1px solid var(--line); background:#fffaf5 }
-.nav { z-index:3; background:var(--studio-ink); border-top:1px solid #57434e; padding: .7rem 1.1rem calc(.7rem + env(safe-area-inset-bottom,0px)) }
+.nav { z-index:3; background:var(--ink); border-top:1px solid #383236; padding: .7rem 1.1rem calc(.7rem + env(safe-area-inset-bottom,0px)) }
 button.b { border-radius:2rem; background:transparent; color:#fff3ea; border-color:#997387; padding:.8rem 1rem }
 button.b.main { color:#31202a; background:var(--studio-pink); border-color:var(--studio-pink) }
 button.b:focus-visible { outline-color:#fff3ea }
-footer { border:0; max-width:none; padding:1.6rem 1rem calc(6rem + env(safe-area-inset-bottom,0px)); background:var(--studio-plum); color:#fff3ea }
+footer { border:0; max-width:none; padding:1.6rem 1rem calc(6rem + env(safe-area-inset-bottom,0px)); background:#111011; color:var(--bone) }
 footer a,footer small { color:#eddee2 } footer a { border-color:var(--studio-pink) }
 footer a:hover { color:var(--studio-pink) }
 @media (max-width:36rem) { .studio-hero > div::after { width:5rem; top:1.2rem; right:.8rem; transform:none; opacity:.12 } }

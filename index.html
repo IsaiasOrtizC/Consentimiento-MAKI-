@@ -217,6 +217,28 @@ footer a { text-underline-offset:.25em; overflow-wrap:anywhere }
   .flash-plate::before { left:8%; top:13%; width:11rem; transform:translate(-20%,-35%); opacity:.25 }
   .flash-plate::after { left:8%; top:auto; bottom:8%; width:11rem; transform:translate(-20%,30%); opacity:.25 }
 }
+/* Los dos sellos se entintan desde el centro hacia los extremos. */
+.ink-flourish {
+  display:grid; place-items:center; padding:clamp(.5rem,1.5vw,1.1rem) 1rem 0;
+  background:var(--bg); color:var(--rose);
+}
+.ink-flourish svg { width:min(42rem,100%); height:auto; display:block; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.ink-guide { stroke:#563d49; stroke-width:1.4 }
+.ink-stroke { stroke:currentColor; stroke-width:2.25 }
+.ink-detail { stroke-width:1.25 }
+.ink-seal { fill:var(--rose-soft) }
+.ink-flourish + .s { padding-block-start:clamp(1.7rem,4vw,3rem) }
+@media(prefers-reduced-motion:no-preference) {
+  .js .ink-stroke { stroke-dasharray:1; stroke-dashoffset:var(--ink-remaining,0) }
+  .js .ink-seal { opacity:clamp(.3,calc(1 - var(--ink-remaining,0)),1) }
+  .js .work::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(135deg,rgba(246,197,217,.24) 0 1px,transparent 1px 5px),rgba(111,69,95,.19);
+    clip-path:polygon(var(--peel,115%) 0,115% 0,115% 100%,calc(var(--peel,115%) - 15%) 100%);
+  }
+  .js .work:focus-visible::after { display:none }
+  .work .cap { z-index:1 }
+}
 </style>
 </head>
 <body>
@@ -242,6 +264,17 @@ footer a { text-underline-offset:.25em; overflow-wrap:anywhere }
   </div>
 </section>
 
+<div class="ink-flourish" aria-hidden="true">
+  <svg viewBox="0 0 640 78" focusable="false">
+    <defs>
+      <g id="espina-ala"><path pathLength="1" d="M312 41 C296 45 289 57 271 56 Q280 51 282 44 C257 56 237 57 211 43 S157 17 117 28 Q132 28 143 34 C110 26 68 33 16 42"/><path class="ink-detail" pathLength="1" d="M291 46 Q288 31 276 25 Q282 32 281 39 M255 50 Q241 62 215 63 Q227 58 230 51 M191 32 Q179 17 157 12 Q168 21 168 25 M119 29 Q101 21 81 25"/></g>
+      <g id="espina-par"><use href="#espina-ala"/><use href="#espina-ala" transform="translate(640 0) scale(-1 1)"/></g>
+    </defs>
+    <use class="ink-guide" href="#espina-par"/>
+    <use class="ink-stroke" href="#espina-par"/>
+    <path class="ink-seal" d="M320 26 Q321 36 330 39 Q321 42 320 53 Q319 42 310 39 Q319 36 320 26Z"/>
+  </svg>
+</div>
 <section class="s" id="trabajos" aria-labelledby="h-trab"><div class="wrap">
   <div class="gallery-head"><h2 id="h-trab" class="rv">Trabajos</h2><a href="https://www.instagram.com/makiicamii/">@makiicamii en Instagram</a></div>
   <p class="intro rv" style="--d:80ms">Toca una pieza para verla en grande.</p>
@@ -249,6 +282,17 @@ footer a { text-underline-offset:.25em; overflow-wrap:anywhere }
   <div class="gal" id="gal"></div>
 </div></section>
 
+<div class="ink-flourish" aria-hidden="true">
+  <svg viewBox="0 0 640 78" focusable="false">
+    <defs>
+      <g id="pluma-ala"><path pathLength="1" d="M311 40 Q292 28 280 27 Q290 32 291 40 C268 26 244 24 223 37 C201 51 177 54 152 43 Q166 47 177 39 C149 47 127 45 109 35 S63 24 27 35"/><path class="ink-detail" pathLength="1" d="M274 34 Q259 16 239 18 Q251 23 252 28 M229 34 Q217 51 197 61 Q208 49 207 46 M164 46 Q141 61 125 55 M117 40 Q100 27 84 21"/></g>
+      <g id="pluma-par"><use href="#pluma-ala"/><use href="#pluma-ala" transform="translate(640 0) scale(-1 1)"/></g>
+    </defs>
+    <use class="ink-guide" href="#pluma-par"/>
+    <use class="ink-stroke" href="#pluma-par"/>
+    <path class="ink-seal" d="M320 26 Q321 36 330 39 Q321 42 320 53 Q319 42 310 39 Q319 36 320 26Z"/>
+  </svg>
+</div>
 <section class="s" id="sobre-mi" aria-labelledby="h-sob"><div class="wrap two">
   <div class="about">
     <div class="artist"><img src="images/perfil-makiicamii.jpg" width="72" height="72" loading="lazy" alt="Foto de perfil de Makiicamii"><h2 id="h-sob" class="rv">Sobre mí</h2></div>
@@ -296,6 +340,7 @@ footer a { text-underline-offset:.25em; overflow-wrap:anywhere }
   var $=function(i){return document.getElementById(i)};
   var filter='todos', shown=[];
 
+  let galleryCards=[];
   function esc(s){var e=document.createElement('div');e.textContent=s;return e.innerHTML}
   function chips(){
     var keys=[]; WORKS.forEach(function(w){if(keys.indexOf(w.style)<0)keys.push(w.style)});
@@ -308,6 +353,8 @@ footer a { text-underline-offset:.25em; overflow-wrap:anywhere }
     $('gal').innerHTML=shown.map(function(w,i){
       return '<button class="work rv in" style="--order:'+i+'" type="button" data-i="'+i+'" aria-label="Ver en grande: '+esc(w.title)+'"><img src="'+esc(w.image)+'" alt="'+esc(w.alt||w.title)+'" loading="lazy" style="object-position:'+(w.pos||'50% 50%')+'"><span class="cap"><b>'+esc(w.title)+'</b><span>'+esc(STYLES[w.style]||w.style)+'</span></span></button>';
     }).join('');
+    galleryCards=Array.from($('gal').querySelectorAll('.work'));
+    scheduleInk();
   }
   $('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;filter=b.getAttribute('data-f');$('chips').querySelectorAll('.chip').forEach(function(chip){chip.setAttribute('aria-pressed',chip===b)});gallery()});
 
@@ -345,11 +392,29 @@ footer a { text-underline-offset:.25em; overflow-wrap:anywhere }
   matchMedia('(max-width:800px)').addEventListener('change',closeMenu);
   const ink=document.querySelector('.ink-progress');
   const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+  const flourishes=Array.from(document.querySelectorAll('.ink-flourish'));
   let pending=false;
   function updateInk(){
     pending=false;
     if(!motion.matches)return;
     const range=document.documentElement.scrollHeight-innerHeight;
+    const height=innerHeight;
+    const clamp=value=>Math.max(0,Math.min(1,value));
+    const inkLeft=flourishes.map(mark=>{
+      const center=mark.getBoundingClientRect().top+mark.offsetHeight/2;
+      return (1-clamp((height*.95-center)/(height*.46))).toFixed(3);
+    });
+    const paperEdges=galleryCards.map(card=>{
+      const box=card.getBoundingClientRect();
+      const travel=Math.min(height*.48,box.height*.74);
+      const phase=clamp((height*.96-box.top)/Math.max(1,travel));
+      return (15+100*phase).toFixed(1)+'%';
+    });
+    function setValue(element,name,value) {
+      if(element.style.getPropertyValue(name)!==value)element.style.setProperty(name,value);
+    }
+    flourishes.forEach((el,i)=>setValue(el,'--ink-remaining',inkLeft[i]));
+    galleryCards.forEach((el,i)=>setValue(el,'--peel',paperEdges[i]));
     ink.style.transform='scaleX('+(range>0?Math.max(0,Math.min(1,scrollY/range)):0)+')';
   }
   function scheduleInk(){if(!pending){pending=true;requestAnimationFrame(updateInk)}}
